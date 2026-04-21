@@ -2,6 +2,8 @@ import { SignupForm } from "@/app/signup/signup-form";
 import { isSupabaseConfigured } from "@/lib/env";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default async function SignupPage() {
   const configured = isSupabaseConfigured();
   const onVercel = Boolean(process.env.VERCEL);

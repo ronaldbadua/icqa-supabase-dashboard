@@ -2,6 +2,8 @@ import { LoginForm } from "@/app/login/login-form";
 import { isSupabaseConfigured } from "@/lib/env";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 type Props = {
   searchParams: Promise<{ config?: string; error?: string }>;
 };

@@ -46,28 +46,33 @@ Full-stack Next.js app: **modern dashboard UI**, **Supabase Auth**, **PostgreSQL
 
 Calls to `/api/tasks` use the same browser session as the dashboard (cookies).
 
-## Deploy (Vercel) — permanent public URL
+## Deploy (Vercel)
 
-I cannot deploy from this environment or attach your Vercel account. You get a stable URL when **you** deploy:
+Production URL: **https://supabase-dashboard-ruby.vercel.app**
 
-1. Push this folder to GitHub (or use Vercel CLI).
+The yellow “Supabase is not configured” message means Vercel has **no** variables for this project yet (`vercel env ls` is empty until you add them).
 
-2. [Import the repo in Vercel](https://vercel.com/new) — framework preset **Next.js**.
+### Option A — Vercel dashboard (manual)
 
-3. In Vercel → **Settings → Environment Variables**, add:
+1. Vercel → project **supabase-dashboard** → **Settings** → **Environment Variables**.
+2. Add **`NEXT_PUBLIC_SUPABASE_URL`** and **`NEXT_PUBLIC_SUPABASE_ANON_KEY`** (Supabase → **Project Settings → API**). Enable for **Production** (and Preview if you use preview deployments).
+3. **Deployments** → **Redeploy** the latest production deployment (required so `NEXT_PUBLIC_*` is baked into the build).
 
-   - `NEXT_PUBLIC_SUPABASE_URL`  
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`  
+### Option B — CLI script (Windows)
 
-   (Same values as `.env.local`.)
+From the repo root, after `npx vercel login` and with `.vercel` present:
 
-4. Redeploy. Your app will be at:
+```powershell
+npm run setup:vercel
+```
 
-   `https://<your-project-name>.vercel.app`
+Paste your Supabase URL and anon key when prompted; it sets **production**, **preview**, and **development**, then runs **`vercel deploy --prod`**.
 
-   Custom domains can be added in Vercel → **Domains**.
+### Supabase Auth URLs
 
-5. Update Supabase **Site URL** and **Redirect URLs** to include your `https://....vercel.app` and `/auth/callback`.
+In Supabase → **Authentication → URL configuration**, set **Site URL** and **Redirect URLs** to include  
+`https://supabase-dashboard-ruby.vercel.app` and  
+`https://supabase-dashboard-ruby.vercel.app/auth/callback`.
 
 ## Credentials
 

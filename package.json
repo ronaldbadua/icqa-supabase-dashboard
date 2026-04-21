@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "setup:vercel": "powershell -ExecutionPolicy Bypass -File ./scripts/setup-vercel-env.ps1"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",
