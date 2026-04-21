@@ -4,6 +4,7 @@ import Link from "next/link";
 
 export default async function SignupPage() {
   const configured = isSupabaseConfigured();
+  const onVercel = Boolean(process.env.VERCEL);
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-zinc-950 px-4">
@@ -22,9 +23,20 @@ export default async function SignupPage() {
         </div>
 
         {!configured && (
-          <div className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
-            Add Supabase environment variables to <code className="text-xs">.env.local</code>{" "}
-            before signing up.
+          <div className="mb-6 space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+            <p className="font-medium text-amber-50">Supabase is not configured yet</p>
+            {onVercel ? (
+              <p>
+                In Vercel: <strong className="text-amber-50">Settings → Environment Variables</strong>{" "}
+                add <code className="text-xs">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+                <code className="text-xs">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, then redeploy.
+              </p>
+            ) : (
+              <p>
+                Add those variables to <code className="text-xs">.env.local</code> (see{" "}
+                <code className="text-xs">.env.example</code>) and restart the dev server.
+              </p>
+            )}
           </div>
         )}
 
